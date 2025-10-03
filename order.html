@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Menu - Zomoggy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="p-4 sm:p-8 bg-pink-50">
+    <main class="bg-white rounded-3xl shadow-xl overflow-hidden max-w-7xl mx-auto">
+        <!-- Header Navigation -->
+        <header class="flex justify-between items-center p-4 sm:p-6 border-b border-gray-100" role="banner" aria-label="Site Header">
+            <a href="zomo.html" class="flex items-center group">
+                <span class="text-3xl font-extrabold text-[#F56565] group-hover:text-pink-700 transition">Zomoggy</span>
+                <!-- <span class="ml-2 text-pink-400 text-xl"></span> -->
+            </a>
+            <nav class="hidden md:flex space-x-8 text-gray-700 font-medium" role="navigation" aria-label="Main Navigation">
+                <a href="zomo.html" class="hover:text-[#F56565]">Home</a>
+                <a href="order.html" class="hover:text-[#F56565]">Menu</a>
+                <a href="#about-us" class="hover:text-[#F56565]" id="about-nav">About Us</a>
+                <a href="#contact" class="hover:text-[#F56565]" id="contact-nav">Contact</a>
+                <a href="admin.html" class="hover:text-[#F56565]">Admin</a>
+            </nav>
+            <button id="cart-header-btn" class="relative bg-white text-pink-600 border border-pink-200 rounded-full p-2 mx-2 shadow hover:bg-pink-50 transition" aria-label="View Cart" title="View Cart">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <span id="cart-badge" class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs font-bold rounded-full px-2 py-0.5 animate-pulse" style="display:none;"></span>
+            </button>
+            <button id="sign-up-btn" class="bg-[#F56565] text-white font-semibold py-2 px-6 rounded-xl hover:bg-[#E53E3E] transition duration-200 shadow-md">Sign Up</button>
+            <button id="theme-toggle" class="ml-4 text-2xl bg-gray-100 rounded-full p-2 shadow hover:bg-gray-200" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">🌙</button>
+            <div id="mobile-menu-toggle" class="md:hidden text-gray-700 text-2xl cursor-pointer" aria-label="Open mobile menu">&#9776;</div>
+            <!-- Mobile Menu -->
+            <nav id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-white bg-opacity-95 z-50 flex flex-col items-center justify-center space-y-8 text-2xl font-medium text-gray-700 hidden" role="navigation" aria-label="Mobile Navigation">
+                <button id="mobile-menu-close" class="absolute top-6 right-8 text-3xl text-gray-500 hover:text-[#F56565]" aria-label="Close mobile menu">&times;</button>
+                <a href="zomo.html" class="hover:text-[#F56565]">Home</a>
+                <a href="order.html" class="hover:text-[#F56565] font-bold">Order</a>
+                <a href="#about-us" class="hover:text-[#F56565]">About Us</a>
+                <a href="#contact" class="hover:text-[#F56565]">Contact</a>
+                <a href="admin.html" class="hover:text-[#F56565]">Admin</a>
+                <button id="sign-up-btn-mobile" class="bg-[#F56565] text-white font-semibold py-2 px-6 rounded-xl hover:bg-[#E53E3E] transition duration-200 shadow-md">Sign Up</button>
+            </nav>
+        </header>
+        <!-- Menu Section -->
+        <section class="p-6 sm:p-12" aria-label="Menu" role="region">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Order Menu</h2>
+            <!-- Filters and Sorting -->
+            <div class="flex flex-wrap gap-4 mb-8 items-center">
+                <select id="category-filter" class="border border-pink-300 rounded px-3 py-2 focus:border-pink-500 focus:ring-pink-400">
+                    <option value="all">All Categories</option>
+                    <option value="cakes">Cakes</option>
+                    <option value="desserts">Desserts</option>
+                    <option value="snacks">Snacks</option>
+                    <option value="maincourse">Main Course</option>
+                    <option value="chinese">Chinese</option>
+                </select>
+                <select id="sort-filter" class="border border-pink-300 rounded px-3 py-2 focus:border-pink-500 focus:ring-pink-400">
+                    <option value="default">Sort By</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="name-asc">Name: A-Z</option>
+                    <option value="name-desc">Name: Z-A</option>
+                </select>
+                <input type="text" id="search-filter" class="border border-pink-300 rounded px-3 py-2 focus:border-pink-500 focus:ring-pink-400" placeholder="Search menu...">
+            </div>
+            <!-- Menu Items Grid -->
+            <div id="menu-items" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Real menu items from assets folder -->
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="chinese">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/samosa.jpg" alt="Samosa">
+                    <h3 class="font-semibold text-gray-800 text-lg">Samosa</h3>
+                    <p class="text-xs text-gray-500 mb-2">Crispy fried pastry with spicy filling.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹20</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Samosa">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Samosa" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Samosa">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Samosa">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Samosa">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="cakes">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/pineapple cake.jpg" alt="Pineapple Cake">
+                    <h3 class="font-semibold text-gray-800 text-lg">Pineapple Cake</h3>
+                    <p class="text-xs text-gray-500 mb-2">Fresh pineapple layered cake.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹300</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Pineapple Cake">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Pineapple Cake" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Pineapple Cake">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Pineapple Cake">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Pineapple Cake">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="snacks">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/veg momos.jpg" alt="Veg Momos">
+                    <h3 class="font-semibold text-gray-800 text-lg">Veg Momos</h3>
+                    <p class="text-xs text-gray-500 mb-2">Steamed dumplings with veggie filling.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹60</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Veg Momos">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Veg Momos" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Veg Momos">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Veg Momos">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Veg Momos">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="cakes">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/red-velvet.jpg" alt="Red Velvet">
+                    <h3 class="font-semibold text-gray-800 text-lg">Red Velvet</h3>
+                    <p class="text-xs text-gray-500 mb-2">Classic red velvet cake with cream cheese.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹340</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Red Velvet">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Red Velvet" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Red Velvet">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Red Velvet">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Red Velvet">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="desserts">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/gulabjamun.jpg" alt="Gulab Jamun">
+                    <h3 class="font-semibold text-gray-800 text-lg">Gulab Jamun</h3>
+                    <p class="text-xs text-gray-500 mb-2">Sweet syrupy Indian dessert.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹50</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Gulab Jamun">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Gulab Jamun" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Gulab Jamun">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Gulab Jamun">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Gulab Jamun">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="cakes">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/milk cake.jpg" alt="Milk Cake">
+                    <h3 class="font-semibold text-gray-800 text-lg">Milk Cake</h3>
+                    <p class="text-xs text-gray-500 mb-2">Traditional Indian milk sweet.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹70</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Milk Cake">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Milk Cake" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Milk Cake">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Milk Cake">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Milk Cake">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="maincourse">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/paneerbuttermasala.jpg" alt="Paneer Butter Masala">
+                    <h3 class="font-semibold text-gray-800 text-lg">Paneer Butter Masala</h3>
+                    <p class="text-xs text-gray-500 mb-2">Creamy paneer curry with spices.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹180</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Paneer Butter Masala">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Paneer Butter Masala" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Paneer Butter Masala">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Paneer Butter Masala">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Paneer Butter Masala">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="cakes">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/pineapple cake.jpg" alt="Pineapple Cake">
+                    <h3 class="font-semibold text-gray-800 text-lg">Pineapple Cake</h3>
+                    <p class="text-xs text-gray-500 mb-2">Fresh pineapple layered cake.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹300</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Pineapple Cake">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Pineapple Cake" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Pineapple Cake">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Pineapple Cake">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Pineapple Cake">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="cakes">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/red-velvet.jpg" alt="Red Velvet">
+                    <h3 class="font-semibold text-gray-800 text-lg">Red Velvet</h3>
+                    <p class="text-xs text-gray-500 mb-2">Classic red velvet cake with cream cheese.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹340</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Red Velvet">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Red Velvet" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Red Velvet">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Red Velvet">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Red Velvet">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="desserts">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/samosa.jpg" alt="Samosa">
+                    <h3 class="font-semibold text-gray-800 text-lg">Samosa</h3>
+                    <p class="text-xs text-gray-500 mb-2">Crispy fried pastry with spicy filling.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹20</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Samosa">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Samosa" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Samosa">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Samosa">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Samosa">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="snacks">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/veg momos.jpg" alt="Veg Momos">
+                    <h3 class="font-semibold text-gray-800 text-lg">Veg Momos</h3>
+                    <p class="text-xs text-gray-500 mb-2">Steamed dumplings with veggie filling.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹60</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Veg Momos">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Veg Momos" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Veg Momos">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Veg Momos">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Veg Momos">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl shadow-md hover:shadow-xl transition duration-300 flex flex-col" data-category="maincourse">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="assets/vegbiryani.jpg" alt="Veg Biryani">
+                    <h3 class="font-semibold text-gray-800 text-lg">Veg Biryani</h3>
+                    <p class="text-xs text-gray-500 mb-2">Aromatic rice with mixed vegetables.</p>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-lg text-pink-600">₹120</span>
+                        <button class="bg-pink-500 text-white font-bold py-2 px-2 min-w-[110px] rounded-xl shadow-lg hover:bg-pink-600 transition add-to-cart-btn" data-item="Veg Biryani">Add to Cart</button>
+                        <div class="flex items-center bg-pink-500 rounded-xl shadow-lg min-w-[110px] quantity-selector" data-item="Veg Biryani" style="display:none;">
+                            <button class="text-white font-bold px-2 py-2 quantity-btn minus-btn" data-item="Veg Biryani">-</button>
+                            <span class="text-white font-bold px-2 py-2 quantity-count" data-item="Veg Biryani">0</span>
+                            <button class="text-white font-bold px-2 py-2 quantity-btn plus-btn" data-item="Veg Biryani">+</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Add more items from assets as needed -->
+            </div>
+            </div>
+        </section>
+        <!-- Cart Drawer: slides in from right (inspired by Blinkit-style UI) -->
+        <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-40 hidden z-40" aria-hidden="true"></div>
+        <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-2/3 lg:w-1/3 xl:w-1/4 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50" aria-label="Shopping Cart">
+            <div class="flex items-center justify-between border-b p-4">
+                <div class="flex items-center gap-2">
+                    <img src="assets/parcel_icon.png" alt="Cart" class="w-6 h-6">
+                    <h3 class="text-lg font-bold text-pink-600">Your Cart</h3>
+                </div>
+                <button id="cart-drawer-close" class="text-gray-600 hover:text-pink-600 text-2xl" aria-label="Close Cart">&times;</button>
+            </div>
+            <div class="p-4 flex flex-col h-full">
+                <ul id="cart-list" class="flex-1 overflow-auto divide-y"></ul>
+                <div id="cart-empty" class="text-gray-400 text-center py-12">Your cart is empty.</div>
+                <div class="border-t pt-4 mt-2">
+                    <div class="flex justify-between text-lg font-semibold mb-4">
+                        <span>Total</span>
+                        <span id="cart-total" class="text-pink-600">₹0</span>
+                    </div>
+                    <button id="cart-checkout-btn" class="w-full bg-pink-500 text-white font-bold py-3 rounded-xl shadow hover:bg-pink-600 transition">Checkout</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- About Us & Contact Section (copied from zomo.html) -->
+        <section class="flex flex-col md:flex-row flex-wrap gap-8 py-12 px-6 sm:px-12 mt-12 rounded-2xl shadow-md max-w-7xl mx-auto" id="about-contact">
+            <!-- About Us Left -->
+            <div id="about-us" class="bg-white flex-1 rounded-2xl shadow p-8 flex flex-col items-center justify-center">
+                <h2 class="text-2xl font-bold text-pink-600 mb-4 text-center">About Us</h2>
+                <img src="assets/salad.png" alt="Bakery Team" class="mx-auto rounded-xl shadow-md w-2/3 mb-4">
+                <p class="text-gray-700 text-lg mb-4 text-center">Zomoggy is your friendly neighborhood bakery and food delivery service, dedicated to bringing you the freshest cakes, snacks, and desserts. Our team is passionate about quality, taste, and customer happiness. We source the best ingredients and bake with love every day!</p>
+                <p class="text-gray-500 text-center">Family-owned. Locally loved. Serving smiles since 2022.</p>
+            </div>
+            <!-- Contact Right -->
+            <div id="contact" class="bg-pink-50 flex-1 rounded-2xl shadow p-8 flex flex-col items-center justify-center">
+                <h2 class="text-2xl font-bold text-pink-600 mb-4 text-center w-full">Contact Us</h2>
+                <form class="space-y-4 w-full">
+                    <input type="text" placeholder="Your Name" class="w-full border border-pink-300 rounded px-4 py-2 focus:border-pink-500 focus:ring-pink-400">
+                    <input type="email" placeholder="Your Email" class="w-full border border-pink-300 rounded px-4 py-2 focus:border-pink-500 focus:ring-pink-400">
+                    <textarea placeholder="Your Message" class="w-full border border-pink-300 rounded px-4 py-2 focus:border-pink-500 focus:ring-pink-400" rows="4"></textarea>
+                    <button type="submit" class="w-full bg-pink-500 text-white font-bold py-2 px-6 rounded-xl shadow-lg hover:bg-pink-600 transition">Send Message</button>
+                </form>
+            </div>
+            <!-- Contact Info Bar: Spread across bottom -->
+            <div class="w-full flex flex-col md:flex-row justify-between items-center gap-4 mt-4 px-4 pb-2 text-gray-500 text-sm" style="grid-column: 1 / -1;">
+                <span>Email: support@zomoggy.com</span>
+                <span>Phone: +91 98765 43210</span>
+                <span>Address: 123, Sweet Street, Bakery Town</span>
+            </div>
+        </section>
+
+        <!-- Back to Top Button -->
+        <button id="back-to-top" title="Back to Top" aria-label="Back to Top">↑</button>
+        <!-- External JS -->
+        <script src="script.js"></script>
+        <script>
+        // Smooth scroll for About Us and Contact navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            var aboutNav = document.getElementById('about-nav');
+            var contactNav = document.getElementById('contact-nav');
+            var aboutSection = document.getElementById('about-us');
+            var contactSection = document.getElementById('contact');
+            if (aboutNav && aboutSection) {
+                aboutNav.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    aboutSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+            if (contactNav && contactSection) {
+                contactNav.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+        });
+        </script>
+    </main>
+</body>

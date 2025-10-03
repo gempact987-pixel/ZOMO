@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Zomoggy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 flex items-center justify-center min-h-screen">
+    <main class="bg-white rounded-3xl shadow-xl p-8 max-w-lg w-full mx-auto">
+        <nav class="flex items-center justify-center mb-6 gap-6">
+            <a href="zomo.html" class="text-3xl font-extrabold text-[#F56565] group-hover:text-pink-700 transition">Zomoggy</a>
+        </nav>
+        <h1 class="text-2xl font-bold text-pink-600 mb-6 text-center">Your Cart</h1>
+        <ul id="cart-list" class="mb-4 text-gray-700"></ul>
+        <div id="cart-empty" class="text-gray-400 text-center">Your cart is empty.</div>
+        <div id="cart-total" class="text-lg font-bold text-pink-600 text-center mt-4"></div>
+        <button class="w-full bg-pink-500 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:bg-pink-600 transition mt-6">Checkout</button>
+    </main>
+    <script src="cart.js"></script>
+</body>
+</html>

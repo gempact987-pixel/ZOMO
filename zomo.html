@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomoggy - A Delightful Experience</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+    <body class="p-4 sm:p-8" aria-label="Zomoggy Bakery Website">
+
+    <!-- Zomoggy Bakery Banner Container -->
+    <main class="bg-white rounded-3xl shadow-xl overflow-hidden max-w-7xl mx-auto" aria-label="Bakery Main Container" role="main">
+        <!-- Header Navigation -->
+    <header class="flex justify-between items-center p-4 sm:p-6 border-b border-gray-100" role="banner" aria-label="Site Header">
+            <div class="text-3xl font-extrabold text-[#F56565]">Zomoggy</div>
+            <nav class="hidden md:flex space-x-8 text-gray-700 font-medium" role="navigation" aria-label="Main Navigation">
+                <a href="zomo.html" class="hover:text-[#F56565]">Home</a>
+                <a href="order.html" class="hover:text-[#F56565]">Menu</a>
+                <a href="#about-us" class="hover:text-[#F56565]">About Us</a>
+                <a href="#contact" class="hover:text-[#F56565]">Contact</a>
+                <a href="admin.html" class="hover:text-[#F56565]">Admin</a>
+            </nav>
+            <!-- Cart Button -->
+            <button id="cart-header-btn" class="relative bg-white text-pink-600 border border-pink-200 rounded-full p-2 mx-2 shadow hover:bg-pink-50 transition" aria-label="View Cart" title="View Cart">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            </button>
+            <button id="sign-up-btn" class="bg-[#F56565] text-white font-semibold py-2 px-6 rounded-xl hover:bg-[#E53E3E] transition duration-200 shadow-md">
+                Sign Up
+            </button>
+            <!-- Light/Dark Mode Toggle -->
+            <button id="theme-toggle" class="ml-4 text-2xl bg-gray-100 rounded-full p-2 shadow hover:bg-gray-200" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">🌙</button>
+            <div id="mobile-menu-toggle" class="md:hidden text-gray-700 text-2xl cursor-pointer" aria-label="Open mobile menu">&#9776;</div>
+            <!-- Mobile Menu -->
+            <nav id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-white bg-opacity-95 z-50 flex flex-col items-center justify-center space-y-8 text-2xl font-medium text-gray-700 hidden" role="navigation" aria-label="Mobile Navigation">
+                <button id="mobile-menu-close" class="absolute top-6 right-8 text-3xl text-gray-500 hover:text-[#F56565]" aria-label="Close mobile menu">&times;</button>
+                <a href="zomo.html" class="hover:text-[#F56565]">Home</a>
+                <a href="order.html" class="hover:text-[#F56565]">Menu</a>
+                <a href="#about-us" class="hover:text-[#F56565]">About Us</a>
+                <a href="#contact" class="hover:text-[#F56565]">Contact</a>
+                <a href="admin.html" class="hover:text-[#F56565]">Admin</a>
+                <button id="sign-up-btn-mobile" class="bg-[#F56565] text-white font-semibold py-2 px-6 rounded-xl hover:bg-[#E53E3E] transition duration-200 shadow-md">Sign Up</button>
+            </nav>
+        </header>
+
+        <!-- Main Hero Section (Flexible grid layout for responsiveness) -->
+    <main class="relative" aria-label="Hero Section">
+        <!-- Floating elements for visual interest -->
+
+        <div class="flex flex-col lg:flex-row gap-8 p-6 sm:p-12 items-center">
+            <!-- Left Content: Text and CTA Buttons -->
+            <section class="flex-1 flex flex-col justify-center space-y-6" aria-label="Hero Content">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
+                    It’s not just Dessert, It’s a <span class="text-[#F56565]">Delightful Experience.</span>
+                </h1>
+                <p class="text-lg text-gray-500 max-w-md">
+                    Freshly baked, delivered fast. Experience artisanal cakes, cookies, and sweets made with passion.
+                </p>
+
+                <div class="flex space-x-4 pt-4">
+                    <!-- View Menu Button (Red/Pink) -->
+                    <button id="view-menu-btn" class="main-button bg-[#F56565] text-white font-bold py-3 px-8 rounded-xl shadow-lg hover:bg-[#E53E3E]">
+                        View Menu
+                    </button>
+                    <!-- Order Now Button (White with border) -->
+                    <button id="order-now-btn" class="order-button bg-white text-gray-800 font-bold py-3 px-8 rounded-xl border border-gray-300 shadow-lg">
+                        Order Now
+                    </button>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="flex items-center space-x-4 pt-8" aria-label="Customer Reviews" role="region">
+                    <div class="flex -space-x-2">
+                        <!-- User Avatars -->
+                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://placehold.co/32x32/FFD1DC/white?text=A" alt="Avatar A">
+                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://placehold.co/32x32/FCCAEA/white?text=B" alt="Avatar B">
+                        <img class="w-8 h-8 rounded-full border-2 border-white" src="https://placehold.co/32x32/F2E2DD/white?text=C" alt="Avatar C">
+                    </div>
+                    <!-- 5-Star Review -->
+                    <div class="flex text-yellow-400 text-xl">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <span class="text-gray-600 text-sm font-semibold">(500+ happy customers)</span>
+                </div>
+            </section>
+
+            <!-- Right Content: Dessert Platter Image -->
+            <aside class="flex-1 relative flex justify-center items-center p-4 lg:p-0" aria-label="Dessert Platter Image">
+                <!-- Placeholder for high-quality top-down dessert platter image -->
+                <img class="w-full max-w-sm lg:max-w-none h-auto rounded-3xl shadow-2xl object-cover transform transition-all duration-500 hover:scale-[1.02]"
+                    src="https://placehold.co/600x600/F4D7C3/774320?text=DELIGHTFUL+DESSERTS"
+                    alt="Top-down view of a dessert platter with cupcakes, macarons, and cookies."
+                >
+                <!-- 10% Off Label -->
+                <div class="absolute top-4 right-4 bg-pink-500 text-white text-xs font-bold py-2 px-3 rounded-full shadow-lg transform rotate-6 pulse-badge">
+                    10% OFF <span class="font-normal block">on First Order</span>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+        </main>
+
+    <!-- Dessert Showcase Cards Section -->
+    <section class="p-6 sm:p-12 border-t border-gray-100" aria-label="Best Sellers" role="region">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Our Best Sellers</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6" role="list">
+
+                <!-- Dessert Card 1: Red Velvet Cupcake -->
+                <div class="bg-gray-50 p-3 rounded-xl shadow-md hover:shadow-xl transition duration-300 cursor-pointer" x-data="{ open: false }" aria-label="Red Velvet Cupcake Card" role="listitem">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="https://placehold.co/400x300/F56565/white?text=Red+Velvet" alt="Red Velvet Cupcake">
+                    <h3 class="font-semibold text-gray-800 text-sm sm:text-base">Red Velvet Cupcake</h3>
+                    <p class="text-xs text-gray-500 mb-2">Cream cheese frosting</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-lg text-pink-600">$4.50</span>
+                        <button class="bg-pink-100 text-pink-600 p-2 rounded-full hover:bg-pink-200 transition" aria-label="Add Red Velvet Cupcake to cart" @click="open = true">
+                            <!-- Shopping Cart Icon SVG -->
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </button>
+                    </div>
+                    <!-- Modal for Red Velvet Cupcake -->
+                    <div x-show="open" x-transition class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40" @click.away="open = false" aria-modal="true" role="dialog">
+                        <div class="bg-white rounded-2xl p-8 max-w-sm shadow-2xl relative">
+                            <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-xl" @click="open = false" aria-label="Close Modal">&times;</button>
+                            <img src="https://placehold.co/400x300/F56565/white?text=Red+Velvet" alt="Red Velvet Cupcake" class="w-full h-40 object-cover rounded-lg mb-4">
+                            <h3 class="text-xl font-bold text-pink-600 mb-2">Red Velvet Cupcake</h3>
+                            <p class="text-gray-600 mb-2">Classic red velvet with cream cheese frosting. Moist, rich, and irresistible!</p>
+                            <span class="block text-lg font-bold text-pink-500 mb-4">$4.50</span>
+                            <button class="main-button bg-pink-500 text-white font-bold py-2 px-6 rounded-xl shadow-lg hover:bg-pink-600 add-to-cart-btn" data-item="Red Velvet Cupcake">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert Card 2: Chocolate Chip Cookie -->
+                <div class="bg-gray-50 p-3 rounded-xl shadow-md hover:shadow-xl transition duration-300 cursor-pointer" x-data="{ open: false }" aria-label="Choco Chip Cookie Card" role="listitem">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="https://placehold.co/400x300/A0522D/white?text=Cookie" alt="Chocolate Chip Cookie">
+                    <h3 class="font-semibold text-gray-800 text-sm sm:text-base">Choco Chip Cookie</h3>
+                    <p class="text-xs text-gray-500 mb-2">Warm and gooey</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-lg text-pink-600">$2.00</span>
+                        <button class="bg-pink-100 text-pink-600 p-2 rounded-full hover:bg-pink-200 transition" aria-label="Add Choco Chip Cookie to cart" @click="open = true">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </button>
+                    </div>
+                    <!-- Modal for Choco Chip Cookie -->
+                    <div x-show="open" x-transition class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40" @click.away="open = false" aria-modal="true" role="dialog">
+                        <div class="bg-white rounded-2xl p-8 max-w-sm shadow-2xl relative">
+                            <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-xl" @click="open = false" aria-label="Close Modal">&times;</button>
+                            <img src="https://placehold.co/400x300/A0522D/white?text=Cookie" alt="Choco Chip Cookie" class="w-full h-40 object-cover rounded-lg mb-4">
+                            <h3 class="text-xl font-bold text-pink-600 mb-2">Choco Chip Cookie</h3>
+                            <p class="text-gray-600 mb-2">Warm, gooey, and packed with chocolate chips. A classic favorite!</p>
+                            <span class="block text-lg font-bold text-pink-500 mb-4">$2.00</span>
+                            <button class="main-button bg-pink-500 text-white font-bold py-2 px-6 rounded-xl shadow-lg hover:bg-pink-600 add-to-cart-btn" data-item="Choco Chip Cookie">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert Card 3: Macaron Collection -->
+                <div class="bg-gray-50 p-3 rounded-xl shadow-md hover:shadow-xl transition duration-300 cursor-pointer" x-data="{ open: false }" aria-label="Macaron Collection Card" role="listitem">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="https://placehold.co/400x300/FBE8A6/FF69B4?text=Macarons" alt="Macaron Collection">
+                    <h3 class="font-semibold text-gray-800 text-sm sm:text-base">Macaron Collection</h3>
+                    <p class="text-xs text-gray-500 mb-2">12 assorted flavors</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-lg text-pink-600">$25.00</span>
+                        <button class="bg-pink-100 text-pink-600 p-2 rounded-full hover:bg-pink-200 transition" aria-label="Add Macaron Collection to cart" @click="open = true">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </button>
+                    </div>
+                    <!-- Modal for Macaron Collection -->
+                    <div x-show="open" x-transition class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40" @click.away="open = false" aria-modal="true" role="dialog">
+                        <div class="bg-white rounded-2xl p-8 max-w-sm shadow-2xl relative">
+                            <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-xl" @click="open = false" aria-label="Close Modal">&times;</button>
+                            <img src="https://placehold.co/400x300/FBE8A6/FF69B4?text=Macarons" alt="Macaron Collection" class="w-full h-40 object-cover rounded-lg mb-4">
+                            <h3 class="text-xl font-bold text-pink-600 mb-2">Macaron Collection</h3>
+                            <p class="text-gray-600 mb-2">A dozen assorted macarons in delightful flavors. Perfect for sharing!</p>
+                            <span class="block text-lg font-bold text-pink-500 mb-4">$25.00</span>
+                            <button class="main-button bg-pink-500 text-white font-bold py-2 px-6 rounded-xl shadow-lg hover:bg-pink-600 add-to-cart-btn" data-item="Macaron Collection">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert Card 4: Glazed Donut -->
+                <div class="bg-gray-50 p-3 rounded-xl shadow-md hover:shadow-xl transition duration-300 cursor-pointer" x-data="{ open: false }" aria-label="Signature Glazed Donut Card" role="listitem">
+                    <img class="w-full h-32 object-cover rounded-lg mb-3" src="https://placehold.co/400x300/F08080/FFFFFF?text=Donut" alt="Glazed Donut">
+                    <h3 class="font-semibold text-gray-800 text-sm sm:text-base">Signature Glazed Donut</h3>
+                    <p class="text-xs text-gray-500 mb-2">Classic & light</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-lg text-pink-600">$3.50</span>
+                        <button class="bg-pink-100 text-pink-600 p-2 rounded-full hover:bg-pink-200 transition" aria-label="Add Signature Glazed Donut to cart" @click="open = true">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </button>
+                    </div>
+                    <!-- Modal for Glazed Donut -->
+                    <div x-show="open" x-transition class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40" @click.away="open = false" aria-modal="true" role="dialog">
+                        <div class="bg-white rounded-2xl p-8 max-w-sm shadow-2xl relative">
+                            <button class="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-xl" @click="open = false" aria-label="Close Modal">&times;</button>
+                            <img src="https://placehold.co/400x300/F08080/FFFFFF?text=Donut" alt="Signature Glazed Donut" class="w-full h-40 object-cover rounded-lg mb-4">
+                            <h3 class="text-xl font-bold text-pink-600 mb-2">Signature Glazed Donut</h3>
+                            <p class="text-gray-600 mb-2">Classic, light, and perfectly glazed. A timeless treat!</p>
+                            <span class="block text-lg font-bold text-pink-500 mb-4">$3.50</span>
+                            <button class="main-button bg-pink-500 text-white font-bold py-2 px-6 rounded-xl shadow-lg hover:bg-pink-600">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+    <section class="bg-pink-50 py-10 px-6 sm:px-12 mt-8 rounded-2xl shadow-md max-w-6xl mx-auto" aria-label="Testimonials" role="region">
+            <h2 class="text-xl sm:text-2xl font-bold text-pink-600 mb-6 text-center">What Our Customers Say</h2>
+            <div class="grid gap-6 md:grid-cols-3" role="list">
+                <blockquote class="bg-white rounded-xl p-6 shadow flex flex-col items-start" role="listitem">
+                    <span class="text-3xl mb-2">🍰</span>
+                    <p class="text-gray-700 italic mb-2">“The cupcakes are heavenly! Delivery was super quick and the packaging was adorable.”</p>
+                    <span class="text-pink-500 font-bold">— Priya S.</span>
+                </blockquote>
+                <blockquote class="bg-white rounded-xl p-6 shadow flex flex-col items-start" role="listitem">
+                    <span class="text-3xl mb-2">🍩</span>
+                    <p class="text-gray-700 italic mb-2">“Best macarons in town. I love the pastel colors and the taste is just perfect.”</p>
+                    <span class="text-pink-500 font-bold">— Aman R.</span>
+                </blockquote>
+                <blockquote class="bg-white rounded-xl p-6 shadow flex flex-col items-start" role="listitem">
+                    <span class="text-3xl mb-2">🧁</span>
+                    <p class="text-gray-700 italic mb-2">“Ordered a birthday cake and it was absolutely delicious. Everyone loved it!”</p>
+                    <span class="text-pink-500 font-bold">— Sneha T.</span>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Newsletter Signup Section -->
+    <section class="bg-yellow-50 py-10 px-6 sm:px-12 mt-8 rounded-2xl shadow-md max-w-3xl mx-auto flex flex-col items-center" aria-label="Newsletter Signup" role="region">
+            <h2 class="text-xl sm:text-2xl font-bold text-yellow-700 mb-4">Get Sweet Deals & Updates!</h2>
+            <form class="w-full max-w-md flex flex-col sm:flex-row gap-4" aria-label="Newsletter Form">
+                <input type="email" required placeholder="Your email address" class="flex-1 px-4 py-3 rounded-xl border border-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400" aria-label="Email Address">
+                <button type="submit" class="main-button bg-yellow-400 text-white font-bold px-6 py-3 rounded-xl shadow-lg hover:bg-yellow-500">Subscribe</button>
+            </form>
+            <span class="text-xs text-gray-500 mt-2">No spam, just delicious updates.</span>
+        </section>
+    </div>
+
+    <!-- Simple Cart Preview Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 hidden" aria-modal="true" role="dialog">
+        <div class="bg-white rounded-2xl p-8 max-w-xs w-full shadow-2xl relative">
+            <button id="cart-close" class="absolute top-2 right-2 text-gray-400 hover:text-gray-700 text-xl" aria-label="Close Cart">&times;</button>
+            <h3 class="text-xl font-bold text-pink-600 mb-4">Your Cart</h3>
+            <ul id="cart-items" class="mb-4 text-gray-700"></ul>
+            <div id="cart-empty" class="text-gray-400 text-center">Your cart is empty.</div>
+        </div>
+    </div>
+
+
+    <!-- About Us & Contact Side-by-Side Section -->
+    <section class="flex flex-col md:flex-row flex-wrap gap-8 py-12 px-6 sm:px-12 mt-12 rounded-2xl shadow-md max-w-7xl mx-auto" id="about-contact">
+        <!-- About Us Left -->
+        <div id="about-us" class="bg-white flex-1 rounded-2xl shadow p-8 flex flex-col items-center justify-center">
+            <h2 class="text-2xl font-bold text-pink-600 mb-4 text-center">About Us</h2>
+            <img src="assets/salad.png" alt="Bakery Team" class="mx-auto rounded-xl shadow-md w-2/3 mb-4">
+            <p class="text-gray-700 text-lg mb-4 text-center">Zomoggy is your friendly neighborhood bakery and food delivery service, dedicated to bringing you the freshest cakes, snacks, and desserts. Our team is passionate about quality, taste, and customer happiness. We source the best ingredients and bake with love every day!</p>
+            <p class="text-gray-500 text-center">Family-owned. Locally loved. Serving smiles since 2022.</p>
+        </div>
+        <!-- Contact Right -->
+        <div id="contact" class="bg-pink-50 flex-1 rounded-2xl shadow p-8 flex flex-col items-center justify-center">
+            <h2 class="text-2xl font-bold text-pink-600 mb-4 text-center w-full">Contact Us</h2>
+            <form class="space-y-4 w-full">
+                <input type="text" placeholder="Your Name" class="w-full border border-pink-300 rounded px-4 py-2 focus:border-pink-500 focus:ring-pink-400">
+                <input type="email" placeholder="Your Email" class="w-full border border-pink-300 rounded px-4 py-2 focus:border-pink-500 focus:ring-pink-400">
+                <textarea placeholder="Your Message" class="w-full border border-pink-300 rounded px-4 py-2 focus:border-pink-500 focus:ring-pink-400" rows="4"></textarea>
+                <button type="submit" class="w-full bg-pink-500 text-white font-bold py-2 px-6 rounded-xl shadow-lg hover:bg-pink-600 transition">Send Message</button>
+            </form>
+        </div>
+        <!-- Contact Info Bar: Spread across bottom -->
+        <div class="w-full flex md:flex-row justify-between items-center gap-4 mt-4 px-4 pb-2 text-gray-500 text-sm">
+            <span>Email: support@zomoggy.com</span>
+            <span>Phone: +91 98765 43210</span>
+            <span>Address: 123, Sweet Street, Bakery Town</span>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" title="Back to Top" aria-label="Back to Top">↑</button>
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+</html>

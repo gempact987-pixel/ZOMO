@@ -1,0 +1,125 @@
+body.dark-mode {
+    background: linear-gradient(135deg, #23272f 0%, #3a3f4a 50%, #23272f 100%);
+    color: #f7f3f1;
+}
+body.dark-mode .bg-white {
+    background-color: #2d3140 !important;
+    color: #f7f3f1 !important;
+}
+body.dark-mode .text-gray-900 {
+    color: #f7f3f1 !important;
+}
+body.dark-mode .text-gray-800 {
+    color: #f7f3f1 !important;
+}
+body.dark-mode .text-gray-700 {
+    color: #e2e8f0 !important;
+}
+body.dark-mode .bg-pink-500 {
+    background-color: #ed64a6 !important;
+}
+body.dark-mode .bg-yellow-50 {
+    background-color: #3a3f4a !important;
+}
+body.dark-mode .bg-pink-50 {
+    background-color: #3a3f4a !important;
+}
+body.dark-mode .bg-gray-50 {
+    background-color: #23272f !important;
+}
+body.dark-mode .main-button {
+    background-color: #ed64a6 !important;
+    color: #fff !important;
+}
+body.dark-mode .order-button {
+    background-color: #23272f !important;
+    color: #fff !important;
+    border-color: #ed64a6 !important;
+}
+body.dark-mode .shadow-xl, body.dark-mode .shadow-md, body.dark-mode .shadow-lg, body.dark-mode .shadow-2xl {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5) !important;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+body {
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f7f3f1 0%, #ffe4e6 50%, #fffbe6 100%);
+    animation: gradientMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.main-button:focus, .order-button:focus {
+    outline: 2px solid #F56565;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #FBB6CE55;
+}
+
+#back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: #F56565;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    cursor: pointer;
+    z-index: 100;
+    display: none;
+    transition: background 0.2s;
+}
+#back-to-top:hover {
+    background: #E53E3E;
+}
+
+.pulse-badge {
+    animation: pulseBadge 1.2s infinite alternate;
+}
+@keyframes pulseBadge {
+    0% { transform: scale(1); box-shadow: 0 0 8px #FBB6CE; }
+    100% { transform: scale(1.08); box-shadow: 0 0 16px #FBB6CE; }
+}
+
+.floating-element {
+    position: absolute;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: floaty 4s ease-in-out infinite;
+}
+@keyframes floaty {
+    0% { transform: translateY(0) scale(1) rotate(0deg); }
+    50% { transform: translateY(-16px) scale(1.05) rotate(8deg); }
+    100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+.main-button {
+    transition: all 0.3s cubic-bezier(.68,-0.55,.27,1.55);
+    box-shadow: 0 4px 6px -1px rgba(255, 105, 180, 0.4), 0 2px 4px -2px rgba(255, 105, 180, 0.3);
+}
+.main-button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 10px 15px -3px rgba(255, 105, 180, 0.5), 0 4px 6px -4px rgba(255, 105, 180, 0.4);
+    animation: bounce 0.4s;
+}
+@keyframes bounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.08); }
+    50% { transform: scale(0.98); }
+    70% { transform: scale(1.04); }
+    100% { transform: scale(1.01); }
+}
+.order-button {
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.order-button:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.03);
+}
